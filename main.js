@@ -25,12 +25,24 @@ camera.position.set(6, 8, 14);
 orbit.update();
 
 // Creates a 12 by 12 grid helper.
-const gridHelper = new THREE.GridHelper(12, 12);
+const gridHelper = new THREE.GridHelper(20, 20);
 scene.add(gridHelper);
 
 // Creates an axes helper with an axis length of 4.
-const axesHelper = new THREE.AxesHelper(4);
+const axesHelper = new THREE.AxesHelper(10);
 scene.add(axesHelper);
+
+const material = new THREE.LineBasicMaterial( { color: 0x0000ff } );
+
+const points = [];
+points.push( new THREE.Vector3( - 10, 0, 0 ) );
+points.push( new THREE.Vector3( 0, 10, 0 ) );
+points.push( new THREE.Vector3( 10, 0, 0 ) );
+
+const geometry = new THREE.BufferGeometry().setFromPoints( points );
+
+const line = new THREE.Line( geometry, material );
+scene.add( line );
 
 function animate() {
     renderer.render(scene, camera);
