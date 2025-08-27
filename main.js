@@ -1,12 +1,13 @@
 import * as THREE from 'three';
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/examples/jsm/Addons.js';
 
 const renderer = new THREE.WebGLRenderer({antialias: true});
 renderer.setSize(window.innerWidth, window.innerHeight);
 document.body.appendChild(renderer.domElement);
 
 // Sets the color of the background.
-renderer.setClearColor(0xFEFEFE);
+renderer.setClearColor(0x000000);
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(
@@ -31,6 +32,31 @@ scene.add(gridHelper);
 // Creates an axes helper with an axis length of 4.
 const axesHelper = new THREE.AxesHelper(4);
 scene.add(axesHelper);
+
+
+const loader = new GLTFLoader();
+
+loader.load( 'Datsun.glb', function ( gltf ) {
+  console.log(gltf.scene.position);
+  //gltf.scene.position.add(new THREE.Vector3(9, 12, -9));
+  console.log(gltf.scene.position);
+  scene.add( gltf.scene );
+
+}, undefined, function ( error ) {
+
+  console.error( error );
+
+} );
+
+    const color = 0xFFFFFF;
+    const intensity = 10;
+    const light = new THREE.DirectionalLight(color, intensity);
+    light.position.set(10, 10, 10);
+    light.target.position.set(0, 0, 0);
+    scene.add(light);
+    scene.add(light.target);
+
+
 
 function animate() {
     renderer.render(scene, camera);
